@@ -9,11 +9,9 @@
 #include <zephyr/net/net_if.h>
 #include <zephyr/net/wifi.h>
 #include <zephyr/net/wifi_mgmt.h>
-#include <net/wifi_credentials.h>
+#include <zephyr/net/wifi_credentials.h>
 #include <nfc_t4t_lib.h>
 #include <dk_buttons_and_leds.h>
-#include <net/wifi_mgmt_ext.h>
-
 
 #define L4_EVENT_MASK (NET_EVENT_L4_CONNECTED | NET_EVENT_L4_DISCONNECTED)
 LOG_MODULE_REGISTER(nfc_prov, LOG_LEVEL_INF);
@@ -72,7 +70,7 @@ int parse_ndef_wifi_record(size_t payloadLength, struct wifi_credentials_persona
 		i++;
 	}
 	ptr_data += i + 1;
-	wifiConfig->header.ssid_len = (((uint16_t) * (ptr_data)) << 8) | *(ptr_data + 1);
+	wifiConfig->header.ssid_len = (((uint16_t)*(ptr_data)) << 8) | *(ptr_data + 1);
 	if (wifiConfig->header.ssid_len > WIFI_SSID_MAX_LEN) {
 		LOG_ERR("SSID too long");
 		return -1;
@@ -83,7 +81,7 @@ int parse_ndef_wifi_record(size_t payloadLength, struct wifi_credentials_persona
 
 	/* Getting the password */
 	ptr_data += wifiConfig->header.ssid_len + 16;
-	wifiConfig->password_len = (((uint16_t) * (ptr_data)) << 8) | *(ptr_data + 1);
+	wifiConfig->password_len = (((uint16_t)*(ptr_data)) << 8) | *(ptr_data + 1);
 	if (wifiConfig->password_len > WIFI_PSK_MAX_LEN) {
 		LOG_ERR("Password too long");
 		return -1;
@@ -94,7 +92,7 @@ int parse_ndef_wifi_record(size_t payloadLength, struct wifi_credentials_persona
 	return 0;
 }
 
-static void wifi_mgmt_event_handler(struct net_mgmt_event_callback *cb, uint32_t mgmt_event,
+static void wifi_mgmt_event_handler(struct net_mgmt_event_callback *cb, uint64_t mgmt_event,
 				    struct net_if *iface)
 {
 	switch (mgmt_event) {

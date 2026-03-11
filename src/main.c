@@ -3,12 +3,12 @@
  *
  * SPDX-License-Identifier: LicenseRef-Nordic-5-Clause
  */
+#include <inttypes.h>
 #include <zephyr/kernel.h>
 #include <zephyr/logging/log.h>
 #include <zephyr/net/net_mgmt.h>
 #include <zephyr/net/net_event.h>
 #include <zephyr/net/wifi_mgmt.h>
-#include <net/wifi_mgmt_ext.h>
 #include <dk_buttons_and_leds.h>
 #include "nfc_wifi_prov.h"
 #include "udp_client.h"
@@ -19,7 +19,7 @@ LOG_MODULE_REGISTER(wifi_prov_over_nfc, LOG_LEVEL_INF);
 static struct net_mgmt_event_callback mgmt_cb;
 static K_SEM_DEFINE(run_wifi_app, 0, 1);
 
-static void net_mgmt_event_handler(struct net_mgmt_event_callback *cb, uint32_t mgmt_event,
+static void net_mgmt_event_handler(struct net_mgmt_event_callback *cb, uint64_t mgmt_event,
 				   struct net_if *iface)
 {
 	switch (mgmt_event) {
@@ -33,7 +33,7 @@ static void net_mgmt_event_handler(struct net_mgmt_event_callback *cb, uint32_t 
 		LOG_INF("Network disconnected");
 		break;
 	default:
-		LOG_DBG("Unknown event: 0x%08X", mgmt_event);
+		LOG_DBG("Unknown event: 0x%" PRIx64, mgmt_event);
 		return;
 	}
 }
